@@ -24,23 +24,13 @@ int main(){
     terminal_ctrl::set_cursor_visibility(false);
 
     bool running {true};
+    bool perdu {false};
 
     while (running) {
-        // Efface l'écran et replace le curseur en haut à gauche
-        terminal_ctrl::clear_screen();
         terminal_ctrl::set_cursor_position(1, 1);
-
         std::cout << "Snake template\n";
         std::cout << "Appuyez sur Echap pour quitter\n";
         affichage_jeu(plateau, snake);
-        if(!snake.Collision(plateau)){
-           snake.Deplace();
-        }
-        else{
-            terminal_ctrl::clear_screen();
-            affichage_perdu();
-        }
-
         // Vide toutes les touches en attente sans bloquer la boucle de jeu
         while (std::optional<terminal_ctrl::KeyCode> const key { terminal_ctrl::get_key_non_blocking() }) {
             if (*key == terminal_ctrl::KeyCode::KEY_ESCAPE) {
@@ -63,9 +53,31 @@ int main(){
                     break;
             }
         }
+        if(!running){
+            break;
+        }
+        snake.Deplace();
+        if(snake.Collision(plateau)){
+            perdu = true;
+            break;
+        }
 
         // Simule une frame avec une pause: ajustez la durée pour changer la vitesse du jeu
-        std::this_thread::sleep_for(std::chrono::milliseconds(300));
+        std::this_thread::sleep_for(std::chrono::milliseconds(150));
+    }
+
+    if(perdu){
+        terminal_ctrl::clear_screen();
+        terminal_ctrl::set_cursor_position(1, 1);
+        affichage_perdu();
+        while(true){
+            if(auto const key = terminal_ctrl::get_key_non_blocking()){
+                if(*key == terminal_ctrl::KeyCode::KEY_ESCAPE){
+                    break;
+                }
+            }
+            std::this_thread::sleep_for(std::chrono::milliseconds(50));
+        }
     }
 
     terminal_ctrl::restore_default_attributes();
