@@ -3,7 +3,7 @@
 #include "plateau.hpp"
 #include "snake.hpp"
 
-void affichage(Plateau const& plateau, Snake const& snake){
+void affichage_jeu(Plateau const& plateau, Snake const& snake){
     std::cout << std::string(plateau.width, '-') << std::endl;
     for(unsigned i=1; i<plateau.height-1; i++){
         for(unsigned j=0; j<plateau.width; j++){
@@ -32,4 +32,8 @@ void affichage(Plateau const& plateau, Snake const& snake){
         std::cout << "\n";
     }
     std::cout << std::string(plateau.width, '-') << std::endl;
+}
+
+void affichage_perdu(){
+    std::cout << "     " << "Vous avez perdu !";
 }
