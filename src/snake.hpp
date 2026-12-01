@@ -1,5 +1,5 @@
 #include <vector>
-#include "position.hpp"
+#include "plateau.hpp"
 
 enum class Direction{
     Haut,
@@ -10,6 +10,11 @@ enum class Direction{
 
 struct Snake{
     std::vector<Position> body{};
-    Direction direction{};
+    Direction direction{Direction::Droite};
     unsigned score{0};
+
+    void Init(Plateau plateau, unsigned taille);
+    void Deplace();
+    void ChangeDirection(Direction New_direction);
+    bool Collision();
 };
