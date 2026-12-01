@@ -13,8 +13,8 @@ struct Snake{
     Direction direction{Direction::Droite};
     unsigned score{0};
 
-    void Init(Plateau plateau, unsigned taille);
+    void Init(Plateau const& plateau, unsigned taille);
     void Deplace();
     void ChangeDirection(Direction New_direction);
-    bool Collision() const;
+    bool Collision(Plateau const& plateau) const;
 };

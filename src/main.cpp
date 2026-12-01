@@ -39,8 +39,10 @@ void affichage(Plateau const& plateau, Snake const& snake){
     std::cout << std::string(plateau.width, '-') << std::endl;
 }
 
+
+
 int main(){
-    Plateau plateau{15, 7};
+    Plateau plateau{25, 7};
     plateau.InitMurs();
     Snake snake{};
     snake.Init(plateau, 3);
@@ -60,6 +62,10 @@ int main(){
         // Efface l'écran et replace le curseur en haut à gauche
         terminal_ctrl::clear_screen();
         terminal_ctrl::set_cursor_position(1, 1);
+        snake.Deplace();
+        if(snake.Collision(plateau)){
+            running = false;
+        }
 
         std::cout << "Snake template\n";
         std::cout << "Appuyez sur Echap pour quitter\n";
