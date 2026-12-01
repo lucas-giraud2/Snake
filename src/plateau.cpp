@@ -2,19 +2,19 @@
 #include "plateau.hpp"
 #include "position.hpp"
 
-void InitMurs(Plateau plateau){
-    for(unsigned x=0; x<plateau.width; x++){
-        plateau.murs.push_back({x, 0});
-        plateau.murs.push_back({x, plateau.height-1});
+void Plateau::InitMurs(){
+    for(unsigned x=0; x<width; x++){
+        murs.push_back({x, 0});
+        murs.push_back({x, height-1});
     }
-    for(unsigned y=1; y<plateau.height-1; y++){
-        plateau.murs.push_back({0, y});
-        plateau.murs.push_back({plateau.width-1, y});
+    for(unsigned y=1; y<height-1; y++){
+        murs.push_back({0, y});
+        murs.push_back({width-1, y});
     }
 }
 
-bool IsMur(Plateau plateau, Position pos){
-    for(Position elt : plateau.murs){
+bool Plateau::IsMur(Position pos){
+    for(Position elt : murs){
         if(pos.Same(elt)){
             return true;
         }

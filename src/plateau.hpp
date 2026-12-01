@@ -6,5 +6,7 @@ struct Plateau{
     unsigned width{};
     unsigned height{};
     std::vector<Position> murs{};
+
+    void InitMurs();
+    bool IsMur(Position pos);
 };
-void InitMurs(Plateau plateau);
