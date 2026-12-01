@@ -65,7 +65,7 @@ int main(){
         }
 
         // Simule une frame avec une pause: ajustez la durée pour changer la vitesse du jeu
-        std::this_thread::sleep_for(std::chrono::milliseconds(90));
+        std::this_thread::sleep_for(std::chrono::milliseconds(300));
     }
 
     terminal_ctrl::restore_default_attributes();
