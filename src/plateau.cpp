@@ -13,7 +13,7 @@ void Plateau::InitMurs(){
     }
 }
 
-bool Plateau::IsMur(Position const& pos){
+bool Plateau::IsMur(Position const& pos) const{
     for(Position elt : murs){
         if(pos.Same(elt)){
             return true;

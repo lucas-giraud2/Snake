@@ -8,5 +8,5 @@ struct Plateau{
     std::vector<Position> murs{};
 
     void InitMurs();
-    bool IsMur(Position const& pos);
+    bool IsMur(Position const& pos) const;
 };

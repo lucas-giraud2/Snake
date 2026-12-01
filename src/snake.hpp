@@ -9,12 +9,12 @@ enum class Direction{
 };
 
 struct Snake{
-    std::vector<Position> body{};
+    std::vector<Position> body{{0,0}};
     Direction direction{Direction::Droite};
     unsigned score{0};
 
     void Init(Plateau plateau, unsigned taille);
     void Deplace();
     void ChangeDirection(Direction New_direction);
-    bool Collision();
+    bool Collision() const;
 };

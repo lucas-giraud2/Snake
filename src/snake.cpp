@@ -4,9 +4,9 @@
 
 void Snake::Init(Plateau plateau, unsigned taille){
     body.front() = {plateau.width/2, plateau.height/2};
-    for(unsigned i=1; i<taille; i++){
-        if(!plateau.Plateau::IsMur({plateau.width/2, plateau.height/2-i})){
-            body.push_back({plateau.width/2, plateau.height/2-i});
+    for(unsigned i=0; i<taille; i++){
+        if(!plateau.Plateau::IsMur({(plateau.width/2)-i, plateau.height/2})){
+            body.push_back({(plateau.width/2)-i, plateau.height/2});
         }
     }
 }
@@ -40,7 +40,7 @@ void Snake::ChangeDirection(Direction New_direction){
     direction = New_direction;
 }
 
-bool Snake::Collision(){
+bool Snake::Collision() const{
     for(std::size_t i=0; i<body.size(); i++){
         for(std::size_t j=0; j<body.size(); j++){
             if(body[i].Same(body[j])){

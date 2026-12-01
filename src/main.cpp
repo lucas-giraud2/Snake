@@ -1,5 +1,6 @@
 #include <chrono>
 #include <iostream>
+#include <string>
 #include <thread>
 #include <terminal_ctrl.hpp>
 
@@ -7,9 +8,78 @@
 #include "plateau.hpp"
 #include "snake.hpp"
 
+void affichage(Plateau const& plateau, Snake const& snake){
+    std::cout << std::string(plateau.width, '-') << std::endl;
+    for(unsigned i=1; i<plateau.height-1; i++){
+        for(unsigned j=0; j<plateau.width; j++){
+            Position actuelle{j, i};
+            if(plateau.Plateau::IsMur(actuelle)){
+                std::cout << "|";
+            }
+            else if(snake.body[0].Same(actuelle)){
+                std::cout << "0";
+            }
+            else{
+                bool corps{false};
+                for(unsigned corps_snake=1; corps_snake<snake.body.size(); corps_snake++){
+                    if(snake.body[corps_snake].Same(actuelle)){
+                        corps = true;
+                    }
+                }
+                if(corps){
+                    std::cout << "o";
+                }
+                else{
+                    std::cout << " ";
+                }
+            }
+        }
+        std::cout << "\n";
+    }
+    std::cout << std::string(plateau.width, '-') << std::endl;
+}
+
 int main(){
-    Plateau plateau{15, 15};
+    Plateau plateau{15, 7};
     plateau.InitMurs();
+    Snake snake{};
+    snake.Init(plateau, 3);
+    affichage(plateau, snake);
+    
+    // Active le mode "raw" du terminal sous Linux et MacOS pour lire les touches sans appuyer sur Entrée. Sous Windows, ne fait rien car _getch() lit déjà les touches directement
+    // Ce mode raw est automatiquement désactivé à la fin du programme
+    terminal_ctrl::RawModeGuard raw_mode {};
+    terminal_ctrl::save_default_attributes();
+
+    // Cache le curseur pour éviter les clignotements pendant le redessin.
+    terminal_ctrl::set_cursor_visibility(false);
+
+    bool running {true};
+
+    while (running) {
+        // Efface l'écran et replace le curseur en haut à gauche
+        terminal_ctrl::clear_screen();
+        terminal_ctrl::set_cursor_position(1, 1);
+
+        std::cout << "Snake template\n";
+        std::cout << "Appuyez sur Echap pour quitter\n";
+        affichage(plateau, snake);
+
+        // Vide toutes les touches en attente sans bloquer la boucle de jeu
+        while (std::optional<terminal_ctrl::KeyCode> const key { terminal_ctrl::get_key_non_blocking() }) {
+            if (*key == terminal_ctrl::KeyCode::KEY_ESCAPE) {
+                running = false;
+            }
+        }
+
+        // Simule une frame avec une pause: ajustez la durée pour changer la vitesse du jeu
+        std::this_thread::sleep_for(std::chrono::milliseconds(100));
+    }
+
+    terminal_ctrl::restore_default_attributes();
+    // Restaure le curseur et efface l'écran avant de quitter
+    terminal_ctrl::set_cursor_visibility(true);
+    terminal_ctrl::clear_screen();
 
     return 0;
 }
