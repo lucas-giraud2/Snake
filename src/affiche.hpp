@@ -4,4 +4,4 @@
 
 int affiche_menu();
 void affichage_jeu(Plateau const& plateau, Snake const& snake, Position food);
-void affichage_perdu();
+void affichage_perdu(Snake snake);

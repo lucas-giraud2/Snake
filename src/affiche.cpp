@@ -50,6 +50,7 @@ void affichage_jeu(Plateau const& plateau, Snake const& snake, Position food){
     std::cout << std::string(plateau.width, '-') << std::endl;
 }
 
-void affichage_perdu(){
+void affichage_perdu(Snake snake){
     std::cout << "     " << "Vous avez perdu !";
+    std::cout << "     " << "Votre score est de : " << snake.score;
 }

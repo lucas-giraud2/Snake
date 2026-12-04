@@ -79,7 +79,7 @@ int main(){
     if(perdu){
         terminal_ctrl::clear_screen();
         terminal_ctrl::set_cursor_position(1, 1);
-        affichage_perdu();
+        affichage_perdu(snake);
         while(true){
             if(auto const key = terminal_ctrl::get_key_non_blocking()){
                 if(*key == terminal_ctrl::KeyCode::KEY_ESCAPE){
