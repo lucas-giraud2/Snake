@@ -13,7 +13,9 @@
 
 int main(){
     std::srand(static_cast<unsigned>(std::time(nullptr)));
-    Plateau plateau{30, 10};
+    int a = affiche_menu();
+
+    Plateau plateau = Plateau::Creation(a);
     plateau.InitMurs();
     Snake snake{};
     snake.Init(plateau, 3);

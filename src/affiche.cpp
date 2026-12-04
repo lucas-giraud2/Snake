@@ -4,6 +4,18 @@
 #include "snake.hpp"
 #include "nourriture.hpp"
 
+int affiche_menu(){
+    std::cout << "Bienvenue dans le jeu du Snake\n Choisissez la taille du plateau :" << std::endl;
+    std::cout << "1: Petit (30x10)\n";
+    std::cout << "2: Moyen (40x15)\n";
+    std::cout << "3: Grand (50x20)\n\n";
+    int a;
+    std::cout << "Entrer un nombre : ";
+    std::cin >> a;
+
+   return a;
+}
+
 void affichage_jeu(Plateau const& plateau, Snake const& snake, Position food){
     std::cout << std::string(plateau.width, '-') << std::endl;
     for(unsigned i=1; i<plateau.height-1; i++){
