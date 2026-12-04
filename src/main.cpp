@@ -3,17 +3,21 @@
 #include <string>
 #include <thread>
 #include <terminal_ctrl.hpp>
+#include <ctime>
 
 #include "position.hpp"
 #include "plateau.hpp"
 #include "snake.hpp"
 #include "affiche.hpp"
+#include "nourriture.hpp"
 
 int main(){
+    std::srand(static_cast<unsigned>(std::time(nullptr)));
     Plateau plateau{30, 10};
     plateau.InitMurs();
     Snake snake{};
     snake.Init(plateau, 3);
+    Position food{spawn_food(plateau,snake)};
     
     // Active le mode "raw" du terminal sous Linux et MacOS pour lire les touches sans appuyer sur Entrée. Sous Windows, ne fait rien car _getch() lit déjà les touches directement
     // Ce mode raw est automatiquement désactivé à la fin du programme
@@ -26,11 +30,11 @@ int main(){
     bool running {true};
     bool perdu {false};
 
-    while (running) {
+    while(running){
         terminal_ctrl::set_cursor_position(1, 1);
         std::cout << "Snake template\n";
         std::cout << "Appuyez sur Echap pour quitter\n";
-        affichage_jeu(plateau, snake);
+        affichage_jeu(plateau, snake, food);
         // Vide toutes les touches en attente sans bloquer la boucle de jeu
         while (std::optional<terminal_ctrl::KeyCode> const key { terminal_ctrl::get_key_non_blocking() }) {
             if (*key == terminal_ctrl::KeyCode::KEY_ESCAPE) {
@@ -61,7 +65,11 @@ int main(){
             perdu = true;
             break;
         }
-
+        if(snake.body[0].Position::Same(food)){
+            snake.score += 1;
+            snake.body.push_back(snake.body.back());
+            food = {spawn_food(plateau,snake)};
+        }
         // Simule une frame avec une pause: ajustez la durée pour changer la vitesse du jeu
         std::this_thread::sleep_for(std::chrono::milliseconds(150));
     }

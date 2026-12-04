@@ -2,8 +2,9 @@
 
 #include "plateau.hpp"
 #include "snake.hpp"
+#include "nourriture.hpp"
 
-void affichage_jeu(Plateau const& plateau, Snake const& snake){
+void affichage_jeu(Plateau const& plateau, Snake const& snake, Position food){
     std::cout << std::string(plateau.width, '-') << std::endl;
     for(unsigned i=1; i<plateau.height-1; i++){
         for(unsigned j=0; j<plateau.width; j++){
@@ -11,13 +12,16 @@ void affichage_jeu(Plateau const& plateau, Snake const& snake){
             if(plateau.Plateau::IsMur(actuelle)){
                 std::cout << "|";
             }
-            else if(snake.body[0].Same(actuelle)){
+            else if(actuelle.Position::Same(food)){
+                std::cout << "#";
+            }
+            else if(snake.body[0].Position::Same(actuelle)){
                 std::cout << "0";
             }
             else{
                 bool corps{false};
                 for(unsigned corps_snake=1; corps_snake<snake.body.size(); corps_snake++){
-                    if(snake.body[corps_snake].Same(actuelle)){
+                    if(snake.body[corps_snake].Position::Same(actuelle)){
                         corps = true;
                     }
                 }
