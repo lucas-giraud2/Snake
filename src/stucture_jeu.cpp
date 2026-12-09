@@ -27,7 +27,7 @@ int affiche_mode(){
     return mode;
 }
 
-void choix_mode(Snake snake, int mode){
+void choix_mode(Snake& snake, int mode){
     switch(mode){
         case 1:
             snake.gele = true;

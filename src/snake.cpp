@@ -11,7 +11,7 @@ void Snake::Init(Plateau const& plateau, unsigned taille){
     }
 }
 
-void Snake::Deplace(Snake snake){
+void Snake::Deplace(Snake& snake){
     switch(direction){
         case Direction::Droite:
             for(std::size_t i=body.size()-1; i>0; i--){

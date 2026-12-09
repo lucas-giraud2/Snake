@@ -16,7 +16,7 @@ struct Snake{
     bool gele{false};
 
     void Init(Plateau const& plateau, unsigned taille);
-    void Deplace(Snake snake);
+    void Deplace(Snake& snake);
     void ChangeDirection(Direction New_direction);
     bool Collision(Plateau const& plateau) const;
 };
