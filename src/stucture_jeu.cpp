@@ -3,17 +3,38 @@
 #include "plateau.hpp"
 #include "snake.hpp"
 #include "nourriture.hpp"
+#include "structure_jeu.hpp"
 
 int affiche_menu(){
     std::cout << "Bienvenue dans le jeu du Snake\n Choisissez la taille du plateau :" << std::endl;
     std::cout << "1: Petit (30x10)\n";
     std::cout << "2: Moyen (40x15)\n";
     std::cout << "3: Grand (50x20)\n\n";
-    int a;
+    int a{};
     std::cout << "Entrer un nombre : ";
     std::cin >> a;
 
    return a;
+}
+
+int affiche_mode(){
+    std::cout << "Choisissez votre mode de jeu :" << std::endl;
+    std::cout << "1: Gele\n";
+    int mode{};
+    std::cout << "Entrer un nombre : ";
+    std::cin >> mode;
+
+    return mode;
+}
+
+void choix_mode(Snake snake, int mode){
+    switch(mode){
+        case 1:
+            snake.gele = true;
+            break;
+        default:
+            break;
+    }
 }
 
 void affichage_jeu(Plateau const& plateau, Snake const& snake, Position food){
@@ -52,5 +73,7 @@ void affichage_jeu(Plateau const& plateau, Snake const& snake, Position food){
 
 void affichage_perdu(Snake snake){
     std::cout << "     " << "Vous avez perdu !";
-    std::cout << "     " << "Votre score est de : " << snake.score;
+    std::cout << "     " << "Votre score est de : " << snake.score << std::endl;
+    std::cout << "     " << "Appuyez sur Echap pour quitter.";
+
 }

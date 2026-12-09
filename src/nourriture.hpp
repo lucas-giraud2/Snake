@@ -1,3 +1,4 @@
+#pragma once
 #include "plateau.hpp"
 #include "snake.hpp"
 

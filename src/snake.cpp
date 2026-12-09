@@ -11,31 +11,43 @@ void Snake::Init(Plateau const& plateau, unsigned taille){
     }
 }
 
-void Snake::Deplace(){
+void Snake::Deplace(Snake snake){
     switch(direction){
         case Direction::Droite:
             for(std::size_t i=body.size()-1; i>0; i--){
                 body[i] = body[i-1];
             }
             body[0].x += 1;
+            if(snake.gele){
+                body.push_back({body[body.size()-1].x - 1, body[body.size()-1].y});
+            }
             break;
         case Direction::Bas:
             for(std::size_t i=body.size()-1; i>0; i--){
                 body[i] = body[i-1];
             }
             body[0].y += 1;
+            if(snake.gele){
+                body.push_back(body[body.size()-1]);
+            }
             break;
         case Direction::Gauche:
             for(std::size_t i=body.size()-1; i>0; i--){
                 body[i] = body[i-1];
             }
             body[0].x -= 1;
+            if(snake.gele){
+                body.push_back({body[body.size()-1].x + 1, body[body.size()-1].y});
+            }
             break;
         case Direction::Haut:
             for(std::size_t i=body.size()-1; i>0; i--){
                 body[i] = body[i-1];
             }
             body[0].y -= 1;
+            if(snake.gele){
+                body.push_back(body[body.size()-1]);
+            }
             break;
     }
 }

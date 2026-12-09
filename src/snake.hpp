@@ -13,9 +13,10 @@ struct Snake{
     std::vector<Position> body{{0,0}};
     Direction direction{Direction::Droite};
     unsigned score{0};
+    bool gele{false};
 
     void Init(Plateau const& plateau, unsigned taille);
-    void Deplace();
+    void Deplace(Snake snake);
     void ChangeDirection(Direction New_direction);
     bool Collision(Plateau const& plateau) const;
 };
