@@ -1,1 +1,28 @@
 # Snake
+Projet testé sous windows.
+
+J'ajoute "#pragma one" dans chaque fichier d'en tête pour éviter les doublons comme on sait qu'on aura plusieurs fichiers qui s'incluent les uns les autres.
+
+- Plateau:
+Je suis parti du principe que l'on a besoin uniquement des murs pour représenter le plateau. Ces murs sont des positions que je place dans un std::vector car on ne connait pas à l'avance la taille du plateau (l'utilisateur pouvant choisir).
+J'ai choisi de représenter la taille en longueur et largeur par des unsigned int car il n'y a aucune raison d'avoir une taille négative.
+Pour tout cela j'ai choisi d'utiliser une structure.
+J'ai eu besoin en implémentant le choix de la taille du plateau de créer un plateau sans en avoir encore un. J'ai donc utilisé une méthode static dans la structure. J'aurais pu créer un plateau de base et changer ses valeurs.
+
+- Snake:
+La structure du snake n'étant pas fixée il est nécessaire d'utiliser un vector initialisé à {0, 0} provisoirement pour utiliser la méthode front à l'initialisation du snake.
+J'initialise le premier élément du tableau de Position qui représente le corps du serpent comme étant la tête.
+J'ai géré le cas où la taille du serpent en l'initialisant au milieu du plateau déborde sur un mur au cas où l'utilisateur pourrait choisir sa propre taille de serpent.
+
+La méthode Deplace décale tous les indices vers celui qui le précède sauf la tête qui à une composante en x ou y qui doit suivre la direction. J'ai choisi de représenter les x croissants vers la droite et les y croissant vers le bas.
+
+Pour la collision j'ai choisi de tester si la tête su serpent entre en contact avec un mur en se déplaçant pour avoir le temps de changer la direction devant un mur.
+
+- Affichage:
+J'ai créé un nouveau fichier structure_jeu.cpp et .hpp pour garder les fonctions d'affichage et gérer le choix des modes.
+L'affichage du terminal se fait ligne par ligne donc y par y. Je parcours donc le plateau par une double boucle en y et x et je récupère la position actuelle pour tester les différentes possibilité et choisir l'affichage approprié.
+
+
+- Améliorations:
+Gelé : Pour le mode qui gèle la queue du snake, comme c'est une particularité du snake j'ai ajouté comme valeur de la structure avec un booléen par défaut à false.
+

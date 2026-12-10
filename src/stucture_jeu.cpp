@@ -37,7 +37,7 @@ void choix_mode(Snake& snake, int mode){
     }
 }
 
-void affichage_jeu(Plateau const& plateau, Snake const& snake, Position food){
+void affichage_jeu(Plateau const& plateau, Snake const& snake, Position& food){
     std::cout << std::string(plateau.width, '-') << std::endl;
     for(unsigned i=1; i<plateau.height-1; i++){
         for(unsigned j=0; j<plateau.width; j++){
@@ -71,7 +71,7 @@ void affichage_jeu(Plateau const& plateau, Snake const& snake, Position food){
     std::cout << std::string(plateau.width, '-') << std::endl;
 }
 
-void affichage_perdu(Snake snake){
+void affichage_perdu(Snake& snake){
     std::cout << "     " << "Vous avez perdu !";
     std::cout << "     " << "Votre score est de : " << snake.score << std::endl;
     std::cout << "     " << "Appuyez sur Echap pour quitter.";
