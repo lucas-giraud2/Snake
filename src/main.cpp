@@ -12,7 +12,7 @@
 #include "nourriture.hpp"
 
 int main(){
-    std::srand(static_cast<unsigned>(std::time(nullptr)));
+    std::srand(std::time(nullptr));
     int a = affiche_menu();
 
     Plateau plateau = Plateau::Creation(a);
@@ -33,7 +33,6 @@ int main(){
     terminal_ctrl::set_cursor_visibility(false);
 
     bool running {true};
-    bool perdu {false};
 
     while(running){
         terminal_ctrl::set_cursor_position(1, 1);
@@ -67,7 +66,6 @@ int main(){
         }
         snake.Deplace(snake);
         if(snake.Collision(plateau)){
-            perdu = true;
             break;
         }
         if(snake.body[0].Position::Same(food)){
@@ -79,17 +77,14 @@ int main(){
         std::this_thread::sleep_for(std::chrono::milliseconds(150));
     }
 
-    if(perdu){
-        terminal_ctrl::clear_screen();
-        terminal_ctrl::set_cursor_position(1, 1);
-        affichage_perdu(snake);
-        while(true){
-            if(auto const key = terminal_ctrl::get_key_non_blocking()){
-                if(*key == terminal_ctrl::KeyCode::KEY_ESCAPE){
-                    break;
-                }
+    terminal_ctrl::clear_screen();
+    terminal_ctrl::set_cursor_position(1, 1);
+    affichage_perdu(snake);
+    while(true){
+        if(auto const key = terminal_ctrl::get_key_non_blocking()){
+            if(*key == terminal_ctrl::KeyCode::KEY_ESCAPE){
+                break;
             }
-            std::this_thread::sleep_for(std::chrono::milliseconds(50));
         }
     }
 
