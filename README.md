@@ -5,10 +5,10 @@ J'ajoute "#pragma one" dans chaque fichier d'en tête pour éviter les doublons 
 
 - Plateau:
 
-    Je suis parti du principe que l'on a besoin uniquement des murs pour représenter le plateau. Ces murs sont des positions que je place dans un std::vector car on ne connait pas à l'avance la taille du plateau (l'utilisateur pouvant choisir).
+    Je suis parti du principe que l'on a besoin uniquement des murs pour représenter le plateau. Ces murs sont des positions que je place dans un std::vector car on ne connaît pas à l'avance la taille du plateau (l'utilisateur pouvant choisir).
     J'ai choisi de représenter la taille en longueur et largeur par des unsigned int car il n'y a aucune raison d'avoir une taille négative.
     Pour tout cela j'ai choisi d'utiliser une structure.
-    J'ai eu besoin en implémentant le choix de la taille du plateau de créer un plateau sans en avoir encore un. J'ai donc utilisé une méthode static dans la structure. J'aurais pu créer un plateau de base et changer ses valeurs.
+    J'ai eu besoin en implémentant le choix de la taille du plateau de créer un plateau sans en avoir encore un. J'ai donc utilisé une méthode static dans la structure. J'aurais pu créer un plateau de avec des valeurs de base et changer ses valeurs.
 
 - Snake:
 
@@ -18,7 +18,7 @@ J'ajoute "#pragma one" dans chaque fichier d'en tête pour éviter les doublons 
 
     La méthode Deplace décale tous les indices vers celui qui le précède sauf la tête qui à une composante en x ou y qui doit suivre la direction. J'ai choisi de représenter les x croissants vers la droite et les y croissant vers le bas.
 
-    Pour la collision j'ai choisi de tester si la tête su serpent entre en contact avec un mur en se déplaçant pour avoir le temps de changer la direction devant un mur.
+    Pour la collision j'ai choisi de tester si la tête du serpent entre en contact avec un mur en se déplaçant pour avoir le temps de changer la direction devant un mur.
 
 - Affichage:
 
@@ -28,13 +28,13 @@ J'ajoute "#pragma one" dans chaque fichier d'en tête pour éviter les doublons 
 
 - Déplacement:
 
-    J'utilise un switch qui a l'utlisation des flèches directionnelles change la direction du snake.
+    J'utilise un switch qui a l'utilisation des flèches directionnelles change la direction du snake.
 
 - Nourriture:
 
     J'ai crée un nouveau fichier .cpp et .hpp pour stocker la fonction de génération de nourriture.
-    J'utilise srand() dans le main et rand() pour la fonction pour générer une postion aléatoire en x et y qui reste dans le plateau sans prendre en compte les murs. Je n'ai plus qu'à tester après si la position est déjà occupée par le snake, sinon on reboucle.
-    Dans le main, quand le snake mange le score augemente le 1 on ajoute le dernier élément du corps au snake et la variable food qui est une position est modifiée.
+    J'utilise srand() dans le main et rand() pour la fonction pour générer une position aléatoire en x et y qui reste dans le plateau sans prendre en compte les murs. Je n'ai plus qu'à tester après si la position est déjà occupée par le snake, sinon on reboucle.
+    Dans le main, quand le snake mange le score augmente le 1 on ajoute le dernier élément du corps au snake et la variable food qui est une position est modifiée.
     Pour avoir quelque chose de différent à chaque lancement du jeu j'utilise : std::srand(std::time(nullptr));
 
 - Collisions:
@@ -46,7 +46,7 @@ J'ajoute "#pragma one" dans chaque fichier d'en tête pour éviter les doublons 
 
 - Menu:
 
-    L'affichage du menu est géré dans structure_jeu et renvoit un int choisi par l'utilisateur. J'ai donc ajouté à ce moment la méthode static de création d'un plateau pour gérer les cas. Dans le cas où l'utilisateur rentre une valeur non prise en compte alors le plateau sera par défaut le plus petit.
+    L'affichage du menu est géré dans structure_jeu et renvoi un int choisi par l'utilisateur. J'ai donc ajouté à ce moment la méthode static de création d'un plateau pour gérer les cas. Dans le cas où l'utilisateur rentre une valeur non prise en compte alors le plateau sera par défaut le plus petit.
     L'affichage des menus dans le main arrive avant la boucle while de jeu mais l'affichage du jeu est directement dans le while.
 
 - Améliorations:
