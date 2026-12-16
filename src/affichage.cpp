@@ -19,7 +19,7 @@ int affiche_menu(){
 
 int affiche_mode(){
     std::cout << "Choisissez votre mode de jeu :" << std::endl;
-    std::cout << "1: Gelé\n";
+    std::cout << "1: Gele\n";
     std::cout << "2: Murs internes\n";
     int mode{};
     std::cout << "Entrer un nombre : ";

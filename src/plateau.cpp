@@ -4,11 +4,11 @@
 #include "position.hpp"
 
 
-Plateau Plateau::Creation(int a){
-    Plateau plateau{};
+void Plateau::Creation(int a){
     switch(a){
         case 1:
-            plateau = {30, 10};
+            width = 30;
+            height = 10;
             switch(niveau){
                 case 1:
                     niveau_murs_interne = {
@@ -69,7 +69,8 @@ Plateau Plateau::Creation(int a){
             }
             break;
         case 2:
-            plateau = {40, 15};
+            width = 40;
+            height = 15;
             switch(niveau){
                 case 1:
                         niveau_murs_interne = {
@@ -149,7 +150,8 @@ Plateau Plateau::Creation(int a){
             }
             break;
         case 3:
-            plateau = {50, 20};
+            width = 50;
+            height = 20;
             switch(niveau){
                 case 1:
                     niveau_murs_interne = {
@@ -249,7 +251,8 @@ Plateau Plateau::Creation(int a){
             }
             break;
         default:
-            plateau = {30, 10};
+            width = 30;
+            height = 10;
             niveau_murs_interne = {
                         "##################################################",
                         "#                                                #",
@@ -273,14 +276,24 @@ Plateau Plateau::Creation(int a){
                         "##################################################"
             };   
     }
-    return plateau;
 }
 
 void Plateau::InitMurs(){
-    for(unsigned y=0; y<height; y++){
-        for(unsigned x=0; x<width; x++){
-            if(niveau_murs_interne[y][x] == '#'){
-                murs.push_back({x, y});
+    for (unsigned x = 0; x < width; ++x) {
+        murs.push_back({x, 0});
+        murs.push_back({x, height - 1});
+    }
+    for (unsigned y = 1; y < height - 1; ++y) {
+        murs.push_back({0, y});
+        murs.push_back({width - 1, y});
+    }
+
+    if(murs_internes){
+        for(unsigned y=0; y<height; y++){
+            for(unsigned x=0; x<width; x++){
+                if(niveau_murs_interne[y][x] == '#'){
+                    murs.push_back({x, y});
+                }
             }
         }
     }

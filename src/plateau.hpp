@@ -11,7 +11,7 @@ struct Plateau{
     unsigned niveau{};
     std::vector<std::string> niveau_murs_interne{};
 
-    Plateau Creation(int a);
+    void Creation(int a);
     void InitMurs();
     bool IsMur(Position const& pos) const;
 };

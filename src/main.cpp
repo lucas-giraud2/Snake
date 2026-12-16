@@ -14,13 +14,13 @@
 int main(){
     std::srand(std::time(nullptr));
     int a = affiche_menu();
+    int mode{affiche_mode()};
 
     Plateau plateau{};
     Snake snake{};
-    plateau.Creation(a);
-    
-    int mode{affiche_mode()};
+
     choix_mode(plateau, snake, mode);
+    plateau.Creation(a);
     
     plateau.InitMurs();
     snake.Init(plateau, 3);
