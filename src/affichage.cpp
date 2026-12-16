@@ -19,12 +19,25 @@ int affiche_menu(){
 
 int affiche_mode(){
     std::cout << "Choisissez votre mode de jeu :" << std::endl;
-    std::cout << "1: Gele\n";
+    std::cout << "1: Gelé\n";
+    std::cout << "2: Murs internes\n";
     int mode{};
     std::cout << "Entrer un nombre : ";
     std::cin >> mode;
 
     return mode;
+}
+
+void choix_mode(Plateau& plateau, Snake& snake, int mode){
+    switch(mode){
+        case 1:
+            snake.gele = true;
+            break;
+        case 2:
+            plateau.murs_internes = true;
+        default:
+            break;
+    }
 }
 
 void affichage_jeu(Plateau const& plateau, Snake const& snake, Position& food){

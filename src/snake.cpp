@@ -11,16 +11,6 @@ void Snake::Init(Plateau const& plateau, unsigned taille){
     }
 }
 
-void Snake::choix_mode(int mode){
-    switch(mode){
-        case 1:
-            gele = true;
-            break;
-        default:
-            break;
-    }
-}
-
 void Snake::Deplace(){
     switch(direction){
         case Direction::Droite:

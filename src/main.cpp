@@ -22,8 +22,8 @@ int main(){
     Position food{spawn_food(plateau,snake)};
     
     int mode{affiche_mode()};
-    snake.choix_mode(mode);
-    
+    choix_mode(plateau, snake, mode);
+
     // Active le mode "raw" du terminal sous Linux et MacOS pour lire les touches sans appuyer sur Entrée. Sous Windows, ne fait rien car _getch() lit déjà les touches directement
     // Ce mode raw est automatiquement désactivé à la fin du programme
     terminal_ctrl::RawModeGuard raw_mode {};

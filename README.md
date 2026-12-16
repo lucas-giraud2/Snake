@@ -20,11 +20,9 @@ J'ajoute "#pragma one" dans chaque fichier d'en tête pour éviter les doublons 
 
     Pour la collision j'ai choisi de tester si la tête du serpent entre en contact avec un mur en se déplaçant pour avoir le temps de changer la direction devant un mur.
 
-    Enfin avec l'ajout de modificateur, j'ai trouvé cohérent de d'ajouter argument et fonction directement dans le snake.
-
 - Affichage:
 
-    J'ai créé un nouveau fichier affichage.cpp et .hpp pour garder les fonctions d'affichages.
+    J'ai créé un nouveau fichier affichage.cpp et .hpp pour garder les fonctions d'affichages et le choix du mode.
     L'affichage du terminal se fait ligne par ligne donc y par y. Je parcours donc le plateau par une double boucle en y et x et je récupère la position actuelle pour tester les différentes possibilité et choisir l'affichage approprié ou un espace s'il n'y a rien à afficher.
     Pour éviter les clignotements au début j'ai supprimé le clean_screen.
 
