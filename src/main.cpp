@@ -15,14 +15,17 @@ int main(){
     std::srand(std::time(nullptr));
     int a = affiche_menu();
 
-    Plateau plateau = Plateau::Creation(a);
-    plateau.InitMurs();
+    Plateau plateau{};
     Snake snake{};
-    snake.Init(plateau, 3);
-    Position food{spawn_food(plateau,snake)};
+    plateau.Creation(a);
     
     int mode{affiche_mode()};
     choix_mode(plateau, snake, mode);
+    
+    plateau.InitMurs();
+    snake.Init(plateau, 3);
+    Position food{spawn_food(plateau,snake)};
+    
 
     // Active le mode "raw" du terminal sous Linux et MacOS pour lire les touches sans appuyer sur Entrée. Sous Windows, ne fait rien car _getch() lit déjà les touches directement
     // Ce mode raw est automatiquement désactivé à la fin du programme
@@ -31,6 +34,7 @@ int main(){
 
     // Cache le curseur pour éviter les clignotements pendant le redessin.
     terminal_ctrl::set_cursor_visibility(false);
+    terminal_ctrl::clear_screen();
 
     bool running {true};
 

@@ -28,6 +28,18 @@ int affiche_mode(){
     return mode;
 }
 
+int affiche_niveaux_murs_internes(){
+    std::cout << "Choisissez votre niveau de jeu :" << std::endl;
+    std::cout << "1: Facile\n";
+    std::cout << "2: Moyen\n";
+    std::cout << "3: Difficile\n";
+    int niveau{};
+    std::cout << "Entrer un nombre : ";
+    std::cin >> niveau;
+
+    return niveau;
+}
+
 void choix_mode(Plateau& plateau, Snake& snake, int mode){
     switch(mode){
         case 1:
@@ -35,21 +47,24 @@ void choix_mode(Plateau& plateau, Snake& snake, int mode){
             break;
         case 2:
             plateau.murs_internes = true;
+            plateau.niveau = affiche_niveaux_murs_internes();
+            break;
         default:
             break;
     }
 }
 
 void affichage_jeu(Plateau const& plateau, Snake const& snake, Position& food){
-    std::cout << std::string(plateau.width, '-') << std::endl;
+    std::cout << std::endl;
+    std::cout << std::string(plateau.width, '#') << std::endl;
     for(unsigned i=1; i<plateau.height-1; i++){
         for(unsigned j=0; j<plateau.width; j++){
             Position actuelle{j, i};
             if(plateau.Plateau::IsMur(actuelle)){
-                std::cout << "|";
+                std::cout << "#";
             }
             else if(actuelle.Position::Same(food)){
-                std::cout << "#";
+                std::cout << "*";
             }
             else if(snake.body[0].Position::Same(actuelle)){
                 std::cout << "0";
@@ -71,7 +86,7 @@ void affichage_jeu(Plateau const& plateau, Snake const& snake, Position& food){
         }
         std::cout << "\n";
     }
-    std::cout << std::string(plateau.width, '-') << std::endl;
+    std::cout << std::string(plateau.width, '#') << std::endl;
 }
 
 void affichage_perdu(Snake& snake){
