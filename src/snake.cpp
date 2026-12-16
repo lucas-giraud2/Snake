@@ -11,14 +11,24 @@ void Snake::Init(Plateau const& plateau, unsigned taille){
     }
 }
 
-void Snake::Deplace(Snake& snake){
+void Snake::choix_mode(int mode){
+    switch(mode){
+        case 1:
+            gele = true;
+            break;
+        default:
+            break;
+    }
+}
+
+void Snake::Deplace(){
     switch(direction){
         case Direction::Droite:
             for(std::size_t i=body.size()-1; i>0; i--){
                 body[i] = body[i-1];
             }
             body[0].x += 1;
-            if(snake.gele){
+            if(gele){
                 body.push_back({body[body.size()-1].x - 1, body[body.size()-1].y});
             }
             break;
@@ -27,7 +37,7 @@ void Snake::Deplace(Snake& snake){
                 body[i] = body[i-1];
             }
             body[0].y += 1;
-            if(snake.gele){
+            if(gele){
                 body.push_back(body[body.size()-1]);
             }
             break;
@@ -36,7 +46,7 @@ void Snake::Deplace(Snake& snake){
                 body[i] = body[i-1];
             }
             body[0].x -= 1;
-            if(snake.gele){
+            if(gele){
                 body.push_back({body[body.size()-1].x + 1, body[body.size()-1].y});
             }
             break;
@@ -45,7 +55,7 @@ void Snake::Deplace(Snake& snake){
                 body[i] = body[i-1];
             }
             body[0].y -= 1;
-            if(snake.gele){
+            if(gele){
                 body.push_back(body[body.size()-1]);
             }
             break;

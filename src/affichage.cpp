@@ -3,7 +3,7 @@
 #include "plateau.hpp"
 #include "snake.hpp"
 #include "nourriture.hpp"
-#include "structure_jeu.hpp"
+#include "affichage.hpp"
 
 int affiche_menu(){
     std::cout << "Bienvenue dans le jeu du Snake\n Choisissez la taille du plateau :" << std::endl;
@@ -25,16 +25,6 @@ int affiche_mode(){
     std::cin >> mode;
 
     return mode;
-}
-
-void choix_mode(Snake& snake, int mode){
-    switch(mode){
-        case 1:
-            snake.gele = true;
-            break;
-        default:
-            break;
-    }
 }
 
 void affichage_jeu(Plateau const& plateau, Snake const& snake, Position& food){

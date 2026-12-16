@@ -20,9 +20,11 @@ J'ajoute "#pragma one" dans chaque fichier d'en tête pour éviter les doublons 
 
     Pour la collision j'ai choisi de tester si la tête du serpent entre en contact avec un mur en se déplaçant pour avoir le temps de changer la direction devant un mur.
 
+    Enfin avec l'ajout de modificateur, j'ai trouvé cohérent de d'ajouter argument et fonction directement dans le snake.
+
 - Affichage:
 
-    J'ai créé un nouveau fichier structure_jeu.cpp et .hpp pour garder les fonctions d'affichage et gérer le choix des modes.
+    J'ai créé un nouveau fichier affichage.cpp et .hpp pour garder les fonctions d'affichages.
     L'affichage du terminal se fait ligne par ligne donc y par y. Je parcours donc le plateau par une double boucle en y et x et je récupère la position actuelle pour tester les différentes possibilité et choisir l'affichage approprié ou un espace s'il n'y a rien à afficher.
     Pour éviter les clignotements au début j'ai supprimé le clean_screen.
 
@@ -41,12 +43,12 @@ J'ajoute "#pragma one" dans chaque fichier d'en tête pour éviter les doublons 
 
     La méthode Collision du snake permet de renvoyer un booléen.
     Elle teste si la tête rentre en collision avec le corps où si la position de la tête est la même que celle d'un mur.
-    J'ai créé une fonction affiche_perdu dans structure_jeu qui permet d'afficher un message à la fin du jeu en cas de collision. Pour cela j'utilise une variable booléenne dans le main en plus de running. Puis je me suis rendu compte qu'elle n'est pas nécessaire car on a forcément perdu en sortant du while.
+    J'ai créé une fonction affiche_perdu dans affichage qui permet d'afficher un message à la fin du jeu en cas de collision. Pour cela j'utilise une variable booléenne dans le main en plus de running. Puis je me suis rendu compte qu'elle n'est pas nécessaire car on a forcément perdu en sortant du while.
     Le score est géré directement dans main en testant si la tête à la même position que la nourriture. On doit push_back la dernière position du snake car le snake continu de bouger.
 
 - Menu:
 
-    L'affichage du menu est géré dans structure_jeu et renvoi un int choisi par l'utilisateur. J'ai donc ajouté à ce moment la méthode static de création d'un plateau pour gérer les cas. Dans le cas où l'utilisateur rentre une valeur non prise en compte alors le plateau sera par défaut le plus petit.
+    L'affichage du menu est géré dans affichage et renvoi un int choisi par l'utilisateur. J'ai donc ajouté à ce moment la méthode static de création d'un plateau pour gérer les cas. Dans le cas où l'utilisateur rentre une valeur non prise en compte alors le plateau sera par défaut le plus petit.
     L'affichage des menus dans le main arrive avant la boucle while de jeu mais l'affichage du jeu est directement dans le while.
 
 - Améliorations:
