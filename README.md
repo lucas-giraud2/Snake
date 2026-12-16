@@ -8,7 +8,6 @@ J'ajoute "#pragma one" dans chaque fichier d'en tête pour éviter les doublons 
     Je suis parti du principe que l'on a besoin uniquement des murs pour représenter le plateau. Ces murs sont des positions que je place dans un std::vector car on ne connaît pas à l'avance la taille du plateau (l'utilisateur pouvant choisir).
     J'ai choisi de représenter la taille en longueur et largeur par des unsigned int car il n'y a aucune raison d'avoir une taille négative.
     Pour tout cela j'ai choisi d'utiliser une structure.
-    J'ai eu besoin en implémentant le choix de la taille du plateau de créer un plateau sans en avoir encore un. J'ai donc utilisé une méthode static dans la structure. J'aurais pu créer un plateau de avec des valeurs de base et changer ses valeurs.
 
 - Snake:
 
@@ -46,10 +45,14 @@ J'ajoute "#pragma one" dans chaque fichier d'en tête pour éviter les doublons 
 
 - Menu:
 
-    L'affichage du menu est géré dans affichage et renvoi un int choisi par l'utilisateur. J'ai donc ajouté à ce moment la méthode static de création d'un plateau pour gérer les cas. Dans le cas où l'utilisateur rentre une valeur non prise en compte alors le plateau sera par défaut le plus petit.
+    L'affichage du menu est géré dans affichage et renvoi un int choisi par l'utilisateur. Dans le cas où l'utilisateur rentre une valeur non prise en compte alors le plateau sera par défaut le plus petit.
     L'affichage des menus dans le main arrive avant la boucle while de jeu mais l'affichage du jeu est directement dans le while.
 
 - Améliorations:
 
     Gelé : Pour le mode qui gèle la queue du snake, comme c'est une particularité du snake j'ai ajouté comme valeur de la structure avec un booléen par défaut à false.
     Au moment d'implémenter gelé je n'avais pas passé le snake en référence dans les paramètres de la fonction Deplace donc le snake était copié et les modifications n'étaient pas apportées.
+
+    Murs internes : Ma méthode de Creation d'un plateau à changer, j'ai rajouté un cas dans la fonction affichage_mode dans le fichier affichage.cpp et géré la demande du niveau de difficulté pour les murs internes avec une nouvelle fonction affiche_niveaux_murs_internes.
+    Les murs internes font partis du plateau donc j'ai rajouté des arguments dans la structure et implémenté les différents niveaux pour chaque taille de plateau avec une chaîne de caractères. Au début ma méthode de Creation retournait un Plateau ce qui n'avait pas de sens, elle passe donc en void et modifie directement la taille en remplissant les murs internes.
+    Remarques : Le choix du mode doit être fait avant la Creation et la fonction spawn nourriture est légèrement modifié car je ne testais pas les murs externes.
