@@ -51,13 +51,13 @@ J'ajoute "#pragma one" dans chaque fichier d'en tête pour éviter les doublons 
 - <u><b>Améliorations</b></u>:
 
     Gelé : 
-    
-        Pour le mode qui gèle la queue du snake, comme c'est une particularité du snake j'ai ajouté comme valeur de la structure avec un booléen par défaut à false.
-        Au moment d'implémenter gelé je n'avais pas passé le snake en référence dans les paramètres de la fonction Deplace donc le snake était copié et les modifications n'étaient pas apportées.
+
+    Pour le mode qui gèle la queue du snake, comme c'est une particularité du snake j'ai ajouté comme valeur de la structure avec un booléen par défaut à false.
+    Au moment d'implémenter gelé je n'avais pas passé le snake en référence dans les paramètres de la fonction Deplace donc le snake était copié et les modifications n'étaient pas apportées.
 
     Murs internes : 
     
-        Ma méthode de Creation d'un plateau a changé, j'ai rajouté un cas dans la fonction affichage_mode dans le fichier affichage.cpp et géré la demande du niveau de difficulté pour les murs internes avec une nouvelle fonction affiche_niveaux_murs_internes.
-        Les murs internes font partis du plateau donc j'ai rajouté des arguments dans la structure et implémenté les différents niveaux pour chaque taille de plateau avec une chaîne de caractères. Au début ma méthode de Creation retournait un Plateau ce qui n'avait pas de sens, elle passe donc en void et modifie directement la taille en remplissant les murs internes.
+    Ma méthode de Creation d'un plateau a changé, j'ai rajouté un cas dans la fonction affichage_mode dans le fichier affichage.cpp et géré la demande du niveau de difficulté pour les murs internes avec une nouvelle fonction affiche_niveaux_murs_internes.
+    Les murs internes font partis du plateau donc j'ai rajouté des arguments dans la structure et implémenté les différents niveaux pour chaque taille de plateau avec une chaîne de caractères. Au début ma méthode de Creation retournait un Plateau ce qui n'avait pas de sens, elle passe donc en void et modifie directement la taille en remplissant les murs internes.
         
-        Remarques : Le choix du mode doit être fait avant la Creation et la fonction spawn nourriture est légèrement modifié car je ne testais pas les murs externes.
+    Remarques : Le choix du mode doit être fait avant la Creation et la fonction spawn nourriture est légèrement modifié car je ne testais pas les murs externes.
